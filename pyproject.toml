@@ -15,13 +15,19 @@ license-files = ["LICENSE"]
 keywords = [
     "atomic-transactions",
     "crash-only",
+    "deterministic",
     "deterministic-replay",
+    "formal-verification",
     "fsync",
     "hermetic-builds",
     "mcp",
     "merkle-bisect",
+    "model-context-protocol",
+    "python",
     "reproducibility",
     "rust",
+    "static-analysis",
+    "zero-dependency",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

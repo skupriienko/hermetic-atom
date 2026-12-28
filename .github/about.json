@@ -1,0 +1,23 @@
+{
+  "name": "hermetic-atom",
+  "description": "Zero-dependency Python 3.10+ and Pure Safe Rust hermetic first-byte divergence bisector and crash-only atomic filesystem transaction barrier.",
+  "topics": [
+    "atomic-transactions",
+    "crash-only",
+    "deterministic",
+    "deterministic-replay",
+    "formal-verification",
+    "fsync",
+    "hermetic-builds",
+    "mcp",
+    "merkle-bisect",
+    "model-context-protocol",
+    "python",
+    "reproducibility",
+    "rust",
+    "static-analysis",
+    "zero-dependency"
+  ],
+  "license": "Apache-2.0",
+  "version": "0.1.0"
+}

@@ -2,6 +2,16 @@
 
 Hermetic First-Byte Divergence Bisector & Crash-Only Atomic Filesystem Transaction Barrier.
 
+## About
+
+`hermetic-atom` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) systems reliability suite for deterministic execution, entropy leak attribution, and crash-safe persistence.
+
+- **Mathematical Invariant**: Guarantees bit-exact 7-coordinate hermetic replay (`clock`, `rng_seed`, `env`, `locale`, `fs_order`, `argv`, `stdin`) with `O(log N)` Merkle bisection to `(event_index, byte_offset)`, plus crash-only atomic WAL persistence proving `State(recover(k)) in {S_0, S_1}` across all syscall cutpoints `k = 0..K`.
+- **GREEN & BLUE Modules**:
+  - **GREEN** (`hermetic_atom.hermetic_bisect`): 7-coordinate `HermeticEnvelope`, length-delimited Merkle event tapes, `O(log N)` `bisect_tapes`, and single-coordinate `ablate_ambient`.
+  - **BLUE** (`hermetic_atom.crash_atom`, `hermetic_atom.pipeline`, `hermetic_atom.contracts`, `hermetic_atom.mcp_server`): Static AST durable-write borrow-checker (`lint_durable_source`), `AtomicTxn` WAL (`st_dev` + pre-rename SHA-256 + `fsync` + `os.replace`), `fault_inject_bundle`, unified `seal_and_verify` pipeline, and Stdio MCP server.
+- **Topics**: `atomic-transactions`, `crash-only`, `deterministic`, `deterministic-replay`, `formal-verification`, `fsync`, `hermetic-builds`, `mcp`, `merkle-bisect`, `model-context-protocol`, `python`, `reproducibility`, `rust`, `static-analysis`, `zero-dependency`.
+
 `hermetic-atom` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) systems reliability suite uniting:
 - **Hermetic Replay & `O(log N)` Merkle Bisection**: Executes commands inside a 7-coordinate hermetic envelope (`clock`, `rng_seed`, `env`, `locale`, `fs_order`, `argv`, `stdin`) in isolated workspaces, records length-delimited Merkle event tapes, bisects any divergence in `O(log N)` probes to the exact `(event_index, byte_offset)` with a 64-byte hex witness, and performs single-coordinate ambient ablation to attribute entropy leaks.
 - **Static AST Durable-Write Borrow-Checker & Crash-Only `AtomicTxn` WAL**: Audits Python sources for bare `open(..., "w")` / `open(..., mode="w")` / `write_text()` on durable paths under deterministic `durable_globs` rules, enforces same-mount `st_dev` + pre-rename SHA-256 verification + `fsync` + `os.replace` + directory `fsync`, and verifies `State(recover(k)) in {S_0, S_1}` across all syscall cutpoints `k = 0..K`.

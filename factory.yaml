@@ -7,6 +7,22 @@ metadata:
   description: >-
     Hermetic first-byte divergence bisector and crash-only atomic filesystem
     transaction barrier in zero-dependency Python 3.10+ and Pure Safe Rust.
+  tags:
+    - atomic-transactions
+    - crash-only
+    - deterministic
+    - deterministic-replay
+    - formal-verification
+    - fsync
+    - hermetic-builds
+    - mcp
+    - merkle-bisect
+    - model-context-protocol
+    - python
+    - reproducibility
+    - rust
+    - static-analysis
+    - zero-dependency
   private_quarantined: false
   allow_public_release: true
   wire_protocol: harness-pack/v1.1
