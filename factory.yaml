@@ -1,0 +1,71 @@
+apiVersion: ofs/v1
+kind: SoftwareFactory
+metadata:
+  name: hermetic-atom
+  mode: single
+  archetype: oss-rust-hybrid
+  description: >-
+    Hermetic first-byte divergence bisector and crash-only atomic filesystem
+    transaction barrier in zero-dependency Python 3.10+ and Pure Safe Rust.
+  private_quarantined: false
+  allow_public_release: true
+  wire_protocol: harness-pack/v1.1
+  repos:
+    - hermetic-atom
+workers:
+  - id: builder
+    role: implementer
+    harness: codex
+    write_set:
+      - src/
+      - rust/
+      - pyproject.toml
+      - factory.yaml
+  - id: verifier
+    role: independent_verifier
+    harness: claude-code
+    write_set:
+      - tests/
+stages:
+  - id: intake
+    order: 1
+    isolated_context: true
+    max_tokens: 64000
+  - id: implement
+    order: 2
+    isolated_context: true
+    max_tokens: 64000
+  - id: holdout-qa
+    order: 3
+    isolated_context: true
+    max_tokens: 64000
+  - id: release
+    order: 4
+    isolated_context: true
+    max_tokens: 64000
+runners:
+  - id: local-sandbox
+    type: process
+    worktree_isolation: true
+    network_egress: false
+scorers:
+  - id: det-pytest
+    type: deterministic
+    command: pytest -q -W error tests
+    order: 1
+    required: true
+  - id: det-ruff
+    type: deterministic
+    command: ruff check src tests
+    order: 2
+    required: true
+  - id: det-mypy
+    type: deterministic
+    command: mypy --strict src/hermetic_atom
+    order: 3
+    required: true
+  - id: det-cargo
+    type: deterministic
+    command: cargo test --manifest-path rust/Cargo.toml
+    order: 4
+    required: true

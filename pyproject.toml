@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel>=0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermetic-atom"
+version = "0.1.0"
+description = "Zero-dependency Python 3.10+ and Pure Safe Rust hermetic first-byte divergence bisector and crash-only atomic filesystem transaction barrier."
+readme = "README.md"
+authors = [
+    { name = "maintainer contributor", email = "61395455+contributor@users.noreply.github.com" },
+]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = [
+    "atomic-transactions",
+    "crash-only",
+    "deterministic-replay",
+    "fsync",
+    "hermetic-builds",
+    "mcp",
+    "merkle-bisect",
+    "reproducibility",
+    "rust",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Filesystems",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
+    "build>=1.2.0",
+]
+
+[project.scripts]
+hermetic-atom = "hermetic_atom.cli:main"
+hermetic-atom-mcp = "hermetic_atom.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/contributor/hermetic-atom"
+Repository = "https://github.com/contributor/hermetic-atom"
+Issues = "https://github.com/contributor/hermetic-atom/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hermetic_atom = ["py.typed", "_bin/*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+pythonpath = ["src"]
+markers = ["fuzz_long: long-running fuzzing"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = false
