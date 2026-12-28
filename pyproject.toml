@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Zero-dependency Python 3.10+ and Pure Safe Rust hermetic first-byte divergence bisector and crash-only atomic filesystem transaction barrier."
 readme = "README.md"
 authors = [
-    { name = "maintainer contributor", email = "61395455+contributor@users.noreply.github.com" },
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 keywords = [
     "atomic-transactions",
     "crash-only",
@@ -54,6 +57,7 @@ dev = [
     "hypothesis>=6.100.0",
     "ruff>=0.11.0",
     "mypy>=1.14.0",
+    "bandit>=1.7.0",
     "build>=1.2.0",
 ]
 
@@ -62,9 +66,10 @@ hermetic-atom = "hermetic_atom.cli:main"
 hermetic-atom-mcp = "hermetic_atom.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/contributor/hermetic-atom"
-Repository = "https://github.com/contributor/hermetic-atom"
-Issues = "https://github.com/contributor/hermetic-atom/issues"
+Homepage = "https://github.com/skupriienko/hermetic-atom"
+Documentation = "https://skupriienko.github.io/#tab-formal-verify"
+Repository = "https://github.com/skupriienko/hermetic-atom.git"
+Issues = "https://github.com/skupriienko/hermetic-atom/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
